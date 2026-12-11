@@ -1,0 +1,30 @@
+/* Realm First theme additions for Ghost content. */
+[hidden]{display:none!important}
+.rf-callout p{margin:0 0 .75rem}
+.rf-callout p:last-child{margin-bottom:0}
+.article-quick-answer__text p{margin:0}
+.pagination{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:2rem 0 0;color:var(--hud-muted,#a8adbb)}
+.pagination a{color:var(--hud-gold,#67decc)}
+/* Ghost Admin > Design: accent colour and custom fonts feed the original design tokens. */
+:root{--hud-gold:var(--ghost-accent-color,#42e0c8)}
+:root{--hud-f-body:var(--gh-font-body,"Barlow","Barlow Fallback",system-ui,sans-serif);--hud-f-head:var(--gh-font-heading,"Barlow Condensed","Barlow Condensed Fallback","Arial Narrow",sans-serif)}
+/* Ghost editor cards inside articles */
+.article-prose .kg-width-wide{width:min(1100px,calc(100vw - 2rem));max-width:none;margin-left:50%;transform:translateX(-50%)}
+.article-prose .kg-width-full{width:100vw;max-width:none;margin-left:50%;transform:translateX(-50%)}
+.article-prose .kg-image-card img,.article-prose .kg-gallery-image img{display:block;max-width:100%;height:auto;border:1px solid var(--hud-line,#282f4a)}
+.article-prose figure figcaption{color:var(--hud-muted,#a8adbb);font-size:.85rem;margin-top:.4rem}
+.article-prose .kg-callout-card{display:flex;gap:.75rem;background:#67decc0f;border-left:3px solid var(--hud-gold);padding:.8rem 1rem;margin:1.25rem 0}
+.article-prose .kg-bookmark-card a{color:inherit}
+.hud-home .codex-row__links,.hud-home .codex-row__links:has(>a:nth-child(3)){display:flex;flex-wrap:wrap;max-width:none;gap:var(--hud-s1)}
+.hud-home .codex-row__links a,.hud-home .codex-row__links:has(>a:nth-child(3)) a{white-space:nowrap;padding:.3rem .5rem;min-height:1.75rem}
+
+
+/* Site logo as a tall emblem (Ghost Settings > Brand > Publication logo).
+   In the top bar the emblem overhangs the bar: blade and banner hang below it. */
+.companion-header,.companion-header__top{overflow:visible}
+.companion-brand .companion-brand__mark:has(.rf-logo-emblem){width:2.9rem;height:2.6rem;overflow:visible;position:relative;z-index:30}
+.companion-brand .companion-brand__mark img.rf-logo-emblem{position:absolute;left:50%;top:-.35rem;transform:translateX(-50%);width:auto;max-width:none;height:5.4rem;filter:drop-shadow(0 6px 10px #000000cc)}
+.companion-header .companion-masthead__crest:has(.rf-logo-emblem){width:auto}
+.companion-header .companion-masthead__crest img.rf-logo-emblem{width:auto;height:clamp(150px,13vw,200px);margin:0 auto}
+/* The old logo carried the name; with an emblem, show the site title under it. */
+.companion-header:has(.companion-masthead__crest .rf-logo-emblem) .companion-masthead__title{clip-path:none;white-space:nowrap;width:auto;height:auto;position:static;overflow:visible;margin:.35rem 0 0;font-size:clamp(2rem,3.4vw,3.2rem);line-height:1}

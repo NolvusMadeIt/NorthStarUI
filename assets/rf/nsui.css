@@ -1,0 +1,39 @@
+/* NorthernStarUI overrides */
+/* ---- NorthernStarUI additions on top of the copied Realm First layout ---- */
+/* Header links with no icons set stay hidden */
+.companion-socials:empty,.social-profile-links:empty{display:none}
+/* Plain top-level menu links (a navigation entry without "Group / ") look like the dropdown titles */
+body.companion .companion-nav-top{display:flex;align-items:center;height:var(--hud-bar-h);padding:0 .5729rem;color:var(--hud-text);font:600 .7812rem/1 var(--hud-f-head);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+body.companion .companion-nav-top:hover{color:var(--hud-gold-t)}
+body.companion .companion-header--masthead .companion-nav-top{height:var(--mh-band-h);padding:0 calc(52 * var(--u));border-left:1px solid #ffffff1a;color:#e0e3e9;font:600 max(calc(20 * var(--u)), 12px) / 1 var(--font-brand);letter-spacing:.05em}
+/* Module directory: compact three-column tiles */
+.hud-home .codex-dungeons{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;grid-auto-flow:row;grid-auto-rows:minmax(var(--tile),auto)}
+@media (max-width:1100px){.hud-home .codex-dungeons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.hud-home .codex-dungeons{grid-template-columns:minmax(0,1fr)}}
+/* Long module descriptions stay tidy in cards and lists */
+.hud-home .codex-row__note,.realm-first-hero__hot em{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+/* Download / callout button */
+.rxp-buy-box__cta{color:#0a0d14!important;background:var(--hud-gold)!important;border-color:var(--hud-gold)!important;font-weight:700}
+.rxp-buy-box__cta:hover{background:var(--hud-gold-t)!important}
+.rxp-buy-box__actions{margin-top:.75rem}
+.nsui-download{margin-bottom:1.5rem}
+/* Support tiles reuse the module-strip look */
+.nsui-support{margin-bottom:1.5rem}.nsui-support .lvl-links__list{padding-top:1rem}.nsui-support a{--class-color:var(--hud-gold)}
+.lvl-links{--class-color:var(--hud-gold)}
+/* Tiles in the last directory section: the bar behind the name uses the teal accent */
+.hud-home .codex-prof__tile>.codex-row__copy:before{background:linear-gradient(#2f9c8a 0%,#237a6c 48%,#185850 100%)}
+.hud-home .codex-prof__tile .codex-row__title{font-size:.875rem}
+/* The logo in the top bar sits inside the bar (the Realm First emblem is tall and overhangs; ours is square) */
+.companion-brand .companion-brand__mark:has(.rf-logo-emblem){width:2.6rem;height:2.4rem;overflow:visible}
+.companion-brand .companion-brand__mark img.rf-logo-emblem{top:50%;transform:translate(-50%,-50%);height:2.6rem;filter:drop-shadow(0 2px 6px #0009)}
+/* Pages with no section headings have no side menu: let the text use the full width */
+body.companion.companion main .public-page-frame.public-page-frame:has(>.public-page-nav[hidden]){display:block}
+/* Readable text: nothing smaller than 14px */
+body.companion .companion-header--masthead .companion-nav-group>summary,body.companion .companion-header--masthead .companion-nav-top{font-size:max(calc(20 * var(--u)), 14px)!important}
+body.companion .companion-header .companion-masthead__start,body.companion .companion-header .companion-masthead__start :is(a,span,p){font-size:max(14px,.9vw)!important}
+body.companion .companion-search__kbd{font-size:14px!important}
+body.companion .companion-footer__legal,body.companion .companion-footer__legal p,body.companion .companion-footer__fine a,body.companion .breadcrumbs,body.companion .breadcrumbs :is(a,span){font-size:14px!important}
+body.companion .guides-kicker,body.companion .guide-directory__controls-heading p,body.companion .guide-directory__results-status,body.companion .guide-directory__results-status p,body.companion .guides-meta,body.companion .guides-meta :is(span,time),body.companion .road-step__date,body.companion .guide-section-nav__read b,body.companion .pagination,body.companion .share-bar,body.companion .share-bar :is(p,a,button,span){font-size:14px!important}
+
+/* the original footer name carried its own "!" */
+body.companion .companion-footer__mark span:first-child::after{content:none !important}
