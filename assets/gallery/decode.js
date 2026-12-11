@@ -1,4 +1,4 @@
-/* NorthernStarUI import string decoder (!NSUI1! = LibDeflate print encoding + raw deflate + NSUI serializer). */
+/* NorthStarUI import string decoder (!NSUI1! = LibDeflate print encoding + raw deflate + NSUI serializer). */
 (function(){var A='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789()';
 function bytes(s){var o=[],c=0,b=0;for(var i=0;i<s.length;i++){var v=A.indexOf(s[i]);if(v<0)throw new Error('bad');c|=v<<b;b+=6;while(b>=8){o.push(c&255);c>>=8;b-=8}}return new Uint8Array(o)}
 function parse(u8){var p=0,td=new TextDecoder();function rd(){var c=String.fromCharCode(u8[p]);
@@ -8,8 +8,8 @@ function parse(u8){var p=0,td=new TextDecoder();function rd(){var c=String.fromC
  if(c==='{'){p++;var t={};while(u8[p]!==125){if(p>=u8.length)throw new Error('cut');var k=rd();t[k]=rd()}p++;return t}
  throw new Error('bad token')}return rd()}
 window.NSUIDecode=function(str){str=(str||'').replace(/\s+/g,'');
- if(!str)throw new Error('Paste a NorthernStarUI export string.');
- if(!/^!NSUI1!/.test(str))throw new Error('This is not a NorthernStarUI string. It must start with !NSUI1! (copy it from the addon: Profiles > Export).');
+ if(!str)throw new Error('Paste a NorthStarUI export string.');
+ if(!/^!NSUI1!/.test(str))throw new Error('This is not a NorthStarUI string. It must start with !NSUI1! (copy it from the addon: Profiles > Export).');
  var raw;try{raw=pako.inflateRaw(bytes(str.slice(7)))}catch(e){throw new Error('This string is damaged or cut off. Copy it again from the addon and paste the whole thing.')}
  var p;try{p=parse(raw)}catch(e){throw new Error('This string could not be read. Copy it again from the addon.')}
  if(!p||typeof p!=='object'||!p.data)throw new Error('This string has no layout data in it.');

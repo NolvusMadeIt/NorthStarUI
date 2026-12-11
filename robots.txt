@@ -1,5 +1,5 @@
 User-agent: *
-Sitemap: https://nolvusmadeit.github.io/NorthernStarUI/sitemap.xml
+Sitemap: https://nolvusmadeit.github.io/NorthStarUI/sitemap.xml
 Disallow: /ghost/
 Disallow: /email/
 Disallow: /members/api/comments/counts/

@@ -1,5 +1,5 @@
-/* NorthernStarUI overrides */
-/* ---- NorthernStarUI additions on top of the copied Realm First layout ---- */
+/* NorthStarUI overrides */
+/* ---- NorthStarUI additions on top of the copied Realm First layout ---- */
 /* Header links with no icons set stay hidden */
 .companion-socials:empty,.social-profile-links:empty{display:none}
 /* Plain top-level menu links (a navigation entry without "Group / ") look like the dropdown titles */

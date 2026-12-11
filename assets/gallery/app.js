@@ -32,7 +32,7 @@ function list(){var P=new URLSearchParams(location.search);var st={q:P.get('q')|
 function single(){var P=new URLSearchParams(location.search);var key=P.get('id')||P.get('l');var box=$('[data-g-layout]');
  if(!G){box.innerHTML='<p class="g-note">The layout gallery is not connected on this copy of the site.</p>';return}
  if(!key){box.innerHTML='<p class="g-note">No layout picked. <a href="'+SITE+'/layouts/">Browse layouts</a>.</p>';return}
- G.get(key).then(function(l){document.title=l.title+' · NorthernStarUI layouts';var res=Object.keys(l.strings).filter(function(k){return l.strings[k]});var cur=res[0];
+ G.get(key).then(function(l){document.title=l.title+' · NorthStarUI layouts';var res=Object.keys(l.strings).filter(function(k){return l.strings[k]});var cur=res[0];
   var media=(l.images||[]).map(function(p){return G.imageUrl(p)});
   box.innerHTML='<header class="g-head"><div class="g-chips">'+l.tags.map(function(t){return '<a href="'+SITE+'/layouts/?tag='+encodeURIComponent(t)+'">'+esc(t)+'</a>'}).join('')+(l.is_example?'<span class="g-badge">Example</span>':'')+(l.status==='hidden'?'<span class="g-badge is-bad">Hidden by a moderator</span>':'')+'</div><h1>'+esc(l.title)+'</h1><p class="g-by">by '+esc(l.author.username)+(l.author.role==='developer'?' <b class="g-team">TEAM</b>':'')+' · '+new Date(l.created_at).toLocaleDateString()+'</p></header>'+
   '<div class="g-cols"><div class="g-main"><div class="g-tabs" role="tablist"><button type="button" class="is-on" data-tab="pv">Live preview</button>'+(media.length?'<button type="button" data-tab="shots">Screenshots ('+media.length+')</button>':'')+(l.youtube_url?'<button type="button" data-tab="video">Video</button>':'')+'</div>'+
@@ -75,7 +75,7 @@ function submit(){var P=new URLSearchParams(location.search);var edit=P.get('edi
  var tg=$('[data-g-tags]');tg.innerHTML=['Game','Role','Content','Style'].map(function(g){return '<fieldset><legend>'+g+'</legend>'+TAGS[g].map(function(t){return '<label class="g-tagbtn"><input type="checkbox" name="tag" value="'+esc(t)+'"> '+esc(t)+'</label>'}).join('')+'</fieldset>'}).join('');
  function imgs(){$('[data-g-imgs]').innerHTML=images.map(function(p,i){return '<figure><img src="'+esc(G.imageUrl(p))+'" alt=""><button type="button" class="g-link" data-rmimg="'+i+'">Remove</button></figure>'}).join('');root.querySelectorAll('[data-rmimg]').forEach(function(b){on(b,'click',function(){images.splice(+b.dataset.rmimg,1);imgs()})})}
  var pv=$('[data-g-livepv]'),pvmsg=$('[data-g-pvmsg]');
- function live(){var area=null;root.querySelectorAll('[data-g-string]').forEach(function(t){var v=t.value.trim();var m=t.parentNode.querySelector('.g-msg');if(!v){msg(m,'');return}try{NSUIDecode(v);msg(m,'Valid NorthernStarUI profile.');if(!area)area=t}catch(e){msg(m,e.message,true)}});
+ function live(){var area=null;root.querySelectorAll('[data-g-string]').forEach(function(t){var v=t.value.trim();var m=t.parentNode.querySelector('.g-msg');if(!v){msg(m,'');return}try{NSUIDecode(v);msg(m,'Valid NorthStarUI profile.');if(!area)area=t}catch(e){msg(m,e.message,true)}});
   if(area){pvmsg.hidden=true;NSUIPreview(pv,NSUIDecode(area.value.trim()),{res:area.dataset.gString})}else{pv.innerHTML='';msg(pvmsg,'Paste an import string to see the live preview.')}}
  root.querySelectorAll('[data-g-string]').forEach(function(t){on(t,'input',live)});live();
  on($('[data-g-files]'),'change',function(){var fl=[].slice.call(this.files);this.value='';if(images.length+fl.length>4)return msg(out,'At most 4 screenshots.',true);msg(out,'Uploading screenshots ...');

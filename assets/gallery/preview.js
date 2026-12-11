@@ -1,4 +1,4 @@
-/* Whole-UI preview drawn from a decoded NorthernStarUI profile, merged with the addon's defaults. */
+/* Whole-UI preview drawn from a decoded NorthStarUI profile, merged with the addon's defaults. */
 (function(){
 function merge(d,o){if(o===undefined)return d;if(d&&typeof d==='object'&&!Array.isArray(d)&&o&&typeof o==='object'){var r={};for(var k in d)r[k]=d[k];for(var k2 in o)r[k2]=merge(d[k2],o[k2]);return r}return o}
 function get(o,path){return path.split('.').reduce(function(a,k){return a==null?a:a[k]},o)}
